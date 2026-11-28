@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikhwezi Dental Studio — Confident Smile | Mall of Mthatha</title>
+<meta name="description" content="Ikhwezi Dental Studio at Mall of Mthatha. From routine check-ups to advanced treatments — comprehensive dental solutions, gentle care, and results you'll love to show off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf3ef; --text-primary:#fffdff; --text-secondary:#fffdffcc; --text-tetriary:#ffffff80;
+  --text-dark:#010d18; --accent:#de2900; --yellow:#d69716; --gold:#b98a1e;
+  --pad:1.875rem;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text-dark);font-family:"Inter","General Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Fraunces",serif}
+/* ---------- Preloader ---------- */
+.preloader{position:fixed;inset:0;z-index:200;background:var(--text-dark);display:flex;align-items:center;justify-content:center}
+.preloader_logo{font-family:"Fraunces",serif;font-size:clamp(3rem,11vw,10rem);font-weight:500;line-height:.8;color:var(--text-primary);letter-spacing:.01em;opacity:0}
+.preloader_logo .flip-mask{display:inline-block;overflow:hidden;vertical-align:top}
+.preloader_logo .flip-track{display:flex;flex-direction:column}
+/* ---------- Hero ---------- */
+.section-hero{width:100%;height:100vh;height:100svh;color:var(--text-primary);display:flex;justify-content:flex-start;align-items:flex-end;padding:var(--pad);position:sticky;top:0;overflow:clip}
+.hero_bg{position:absolute;inset:0}
+.hero_bg img{width:100%;height:100%;object-fit:cover}
+.hero_bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,13,24,.42),rgba(1,13,24,0) 38%,rgba(1,13,24,0) 55%,rgba(1,13,24,.55))}
+.hero_logo{z-index:2;font-family:"Fraunces",serif;font-size:clamp(4.2rem,17.5vw,20.625rem);font-weight:500;line-height:.8;display:flex;position:absolute;top:var(--pad);left:var(--pad);letter-spacing:.005em}
+.hero_navbar{z-index:2;position:absolute;top:calc(var(--pad) + .4rem);right:var(--pad);display:flex;gap:.6rem;align-items:center}
+.pill{border:1px solid rgba(255,255,255,.55);border-radius:99rem;padding:.65rem 1.2rem;font-size:.875rem;font-weight:500;backdrop-filter:blur(6px);background:rgba(1,13,24,.18);color:#fff;cursor:pointer;transition:transform .15s}
+.pill.solid{background:#fff;color:var(--text-dark);border-color:#fff}
+.hero_bottom{z-index:2;position:relative;display:flex;justify-content:space-between;align-items:flex-end;width:100%;gap:2rem}
+.hero_bottom-left{display:flex;flex-direction:column;gap:1.4rem}
+.hero_bottom-sub-wrap{display:flex;gap:.6rem;flex-wrap:wrap}
+.hero_sub{border:1px solid rgba(255,255,255,.45);border-radius:99rem;padding:.55rem 1.05rem;font-size:.875rem;color:var(--text-secondary);backdrop-filter:blur(6px);background:rgba(1,13,24,.16)}
+.hero_title{letter-spacing:-.15rem;width:43rem;max-width:62vw;font-size:3rem;font-weight:500;line-height:118%}
+.hero_title em{font-family:"Fraunces",serif;font-style:italic;color:#f3cd72}
+.hero_scroll{font-size:.875rem;color:var(--text-tetriary);white-space:nowrap;padding-bottom:.4rem}
+/* ---------- About ---------- */
+.section-about{z-index:1;background:var(--bg);width:100%;min-height:150vh;position:relative;padding:9rem var(--pad) 6rem}
+.about_sub{font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:2.2rem}
+.about_title{font-size:clamp(2rem,4.6vw,4.4rem);font-weight:500;line-height:112%;letter-spacing:-.04em;max-width:72rem}
+.about_title .line-mask{display:block;overflow:hidden}
+.about_title .line-in{display:block}
+.about_title em{font-family:"Fraunces",serif;font-style:italic;color:var(--gold)}
+.about_img{margin-top:4.5rem;border-radius:1.2rem;overflow:hidden;height:56vh}
+.about_img img{width:100%;height:100%;object-fit:cover}
+/* ---------- Generic pin sections ---------- */
+.pin-sec{background:var(--bg);position:relative;padding:6rem var(--pad)}
+.sec-label{font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1.2rem}
+.sec-title{font-size:clamp(2.4rem,6vw,5.25rem);font-weight:500;line-height:104%;letter-spacing:-.05em;margin-bottom:3.5rem}
+.sec-title em{font-family:"Fraunces",serif;font-style:italic;color:var(--gold)}
+/* Feature scroll */
+.feature-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.feature_list{display:flex;flex-direction:column}
+.feature-scroll_list-item{padding:2rem 0;border-top:1px solid rgba(1,13,24,.16);opacity:.32;transition:opacity .4s}
+.feature-scroll_list-item.active{opacity:1}
+.list-item_num{font-size:.875rem;color:var(--gold);font-weight:600;letter-spacing:.12em}
+.list-item_title{font-size:2.75rem;font-weight:500;letter-spacing:-.04em;line-height:108%;margin:.6rem 0 .7rem}
+.list-item_line{height:2px;background:var(--yellow);transform-origin:left;transform:scaleX(0);margin-bottom:.9rem}
+.feature-scroll_list-item p{font-size:1.05rem;line-height:150%;color:rgba(1,13,24,.72);max-width:30rem}
+.feature_media{position:relative;border-radius:1.2rem;overflow:hidden;height:68vh}
+.feature-scroll_image-slide{position:absolute;inset:0;opacity:0}
+.feature-scroll_image-slide img{width:100%;height:100%;object-fit:cover}
+.feature-scroll_image-slide:first-child{opacity:1}
+/* Mask scroll */
+.mask-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+.mask-visual{border-radius:1.2rem;overflow:hidden;height:64vh}
+.mask-visual img{width:100%;height:100%;object-fit:cover}
+.mask-steps{display:flex;flex-direction:column;gap:2.6rem}
+.mask-step{opacity:.3;transition:opacity .4s}
+.mask-step.active{opacity:1}
+.mask-step h3{font-size:2rem;font-weight:500;letter-spacing:-.03em;margin-bottom:.6rem}
+.mask-step p{color:rgba(1,13,24,.72);line-height:150%;font-size:1.05rem}
+/* Big print / Bigg smiles */
+.section-big-print{z-index:3;background:var(--bg);height:400vh;margin-top:-100vh;position:relative}
+.big-print_sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:var(--pad)}
+.big-print_title{font-size:clamp(3.4rem,9vw,10rem);font-weight:500;line-height:.98;letter-spacing:-.05em}
+.big-print_title em{font-family:"Fraunces",serif;font-style:italic;color:var(--gold)}
+.big-print_sticky p{font-size:1.25rem;line-height:150%;color:rgba(1,13,24,.75);max-width:30rem;margin-top:1.6rem}
+.big-print_img-wrap{border-radius:1.2rem;overflow:hidden;height:74vh}
+.big-print_img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+/* Choose */
+.choose_pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.choose_stage{display:flex;align-items:center;gap:4rem}
+.choose_circle{width:min(38vw,30rem);aspect-ratio:1;border-radius:50%;border:2px solid rgba(1,13,24,.2);position:relative;flex:none}
+.choose_circle::before{content:"";position:absolute;inset:12%;border-radius:50%;background:var(--yellow);opacity:.14}
+.choose_dot{position:absolute;top:50%;left:50%;width:1.1rem;height:1.1rem;margin:-.55rem;border-radius:50%;background:var(--yellow)}
+.choose_name-wrap{min-height:9rem}
+.choose_name{font-size:clamp(2.6rem,6.5vw,5.25rem);font-weight:500;letter-spacing:-.05em;line-height:102%}
+.choose_num{font-size:1.25rem;color:var(--gold);font-weight:600;letter-spacing:.14em}
+.choose_desc{color:rgba(1,13,24,.72);font-size:1.1rem;line-height:150%;max-width:28rem;margin-top:1rem}
+.choose_card{margin-top:3rem;background:var(--text-dark);color:#fff;border-radius:1.2rem;padding:2rem;display:none;max-width:36rem}
+.choose_card h3{font-family:"Fraunces",serif;font-size:2rem;font-weight:500;margin-bottom:.5rem}
+.choose_card p{color:var(--text-secondary);line-height:150%}
+.choose_card a{display:inline-block;margin-top:1.2rem;background:#fff;color:var(--text-dark);border-radius:99rem;padding:.7rem 1.4rem;font-weight:600;font-size:.95rem}
+/* Presets */
+.presets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.preset{border-top:2px solid rgba(1,13,24,.85);padding-top:1.3rem}
+.preset span{font-size:.875rem;color:var(--gold);font-weight:600;letter-spacing:.12em}
+.preset p{font-size:1.25rem;line-height:138%;font-weight:500;margin-top:.7rem;letter-spacing:-.02em}
+/* Control */
+.control_pin{min-height:100vh;display:grid;grid-template-columns:1fr .8fr;gap:4rem;align-items:center}
+.phone{width:min(20rem,72vw);aspect-ratio:9/19;border-radius:2.6rem;background:#0a0a0a;padding:.7rem;margin:0 auto;box-shadow:0 2.5rem 5rem rgba(1,13,24,.25)}
+.phone_screen{position:relative;width:100%;height:100%;border-radius:2rem;overflow:hidden;background:#fff}
+.control_phone-screen{position:absolute;inset:0;padding:1.6rem 1.3rem;display:flex;flex-direction:column;opacity:0}
+.control_phone-screen:first-child{opacity:1}
+.control_phone-screen .wa-head{font-weight:600;font-size:1.05rem;border-bottom:1px solid #eee;padding-bottom:.8rem}
+.control_phone-screen .bubble{margin-top:1.1rem;background:#e7f6df;border-radius:1rem;padding:.85rem 1rem;font-size:.95rem;line-height:145%;max-width:88%}
+.control_phone-screen .bubble.me{align-self:flex-end;background:#d9f2c8}
+.control_phone-screen .bubble.them{background:#f1f1f1}
+.control_steps{display:flex;flex-direction:column;gap:2.2rem;margin-top:2.5rem}
+.control_step{opacity:.3;transition:opacity .4s}
+.control_step.active{opacity:1}
+.control_step .n{font-size:.875rem;color:var(--gold);font-weight:600;letter-spacing:.12em}
+.control_step h3{font-size:1.9rem;font-weight:500;letter-spacing:-.03em;margin:.35rem 0 .45rem}
+.control_step p{color:rgba(1,13,24,.72);line-height:150%}
+/* Footer */
+.footer{z-index:8;background:var(--text-dark);width:100%;min-height:100vh;color:var(--text-primary);display:flex;flex-direction:column;justify-content:flex-end;padding:6rem var(--pad) 2rem;position:relative;overflow:hidden;margin-top:0}
+.footer_title{font-size:clamp(3rem,10.5vw,11.875rem);font-weight:500;line-height:.95;letter-spacing:-.05em}
+.footer_title em{font-family:"Fraunces",serif;font-style:italic;color:#f3cd72}
+.footer_cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3rem;margin:4rem 0 3rem;border-top:1px solid rgba(255,255,255,.2);padding-top:2.4rem}
+.footer_cols h4{font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-tetriary);margin-bottom:1.1rem;font-weight:600}
+.footer_cols p,.footer_cols a{font-size:1.05rem;line-height:165%;color:var(--text-secondary);display:block}
+.footer_cols a:hover{color:#fff}
+.footer_bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:1.4rem;font-size:.875rem;color:var(--text-tetriary)}
+.button{display:inline-block;background:#fff;color:var(--text-dark);border:none;border-radius:99rem;padding:1rem 2rem;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+/* Popup */
+.popup-order{position:fixed;inset:0;z-index:300;background:rgba(1,13,24,.6);display:none;align-items:center;justify-content:center;padding:1rem}
+.popup-order.open{display:flex}
+.order-form{background:#fff;color:var(--text-dark);border-radius:1.4rem;max-width:30rem;width:100%;padding:2.2rem;position:relative;max-height:92vh;overflow:auto}
+.order-form h3{font-family:"Fraunces",serif;font-size:2rem;font-weight:500;margin-bottom:.4rem}
+.order-form>p{color:rgba(1,13,24,.65);line-height:150%;margin-bottom:1.4rem}
+.form_field{margin-bottom:1rem}
+.form_field label{display:block;font-size:.875rem;font-weight:600;margin-bottom:.4rem}
+.form_field .input{width:100%;border:1px solid rgba(1,13,24,.25);border-radius:.7rem;padding:.85rem 1rem;font-size:1rem;font-family:inherit;background:#fff}
+.form_field.is-error .input{border-color:var(--accent)}
+.order_close-btn{position:absolute;top:1.1rem;right:1.1rem;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid rgba(1,13,24,.2);background:#fff;font-size:1.1rem;cursor:pointer}
+.form_success{display:none;text-align:center;padding:2rem 0}
+.form_success h3{margin-bottom:.6rem}
+@media(max-width:820px){
+  :root{--pad:1.1rem}
+  .hero_title{font-size:1.9rem;letter-spacing:-.06rem;max-width:88vw;width:auto}
+  .hero_logo{font-size:clamp(3.4rem,16.5vw,6rem)}
+  .hero_navbar .pill.hide-m{display:none}
+  .hero_scroll{display:none}
+  .section-about{padding-top:5rem}
+  .feature-wrap,.mask-wrap,.control_pin,.big-print_sticky{grid-template-columns:1fr;gap:2.2rem}
+  .feature_media,.mask-visual{height:44vh}
+  .big-print_img-wrap{height:40vh}
+  .list-item_title{font-size:2rem}
+  .choose_stage{flex-direction:column;gap:2rem;align-items:flex-start}
+  .choose_circle{width:min(74vw,22rem)}
+  .presets-grid{grid-template-columns:1fr 1fr}
+  .footer_cols{grid-template-columns:1fr}
+  .section-big-print{height:300vh}
+}
+</style>
+</head>
+<body>
+
+<div class="preloader"><div class="preloader_logo">IKHWEZI</div></div>
+
+<main>
+<!-- HERO -->
+<section class="section-hero">
+  <div class="hero_bg"><img src="assets/hero.jpg" alt="Inside a modern dental studio"></div>
+  <div class="hero_logo">IKHWEZI</div>
+  <nav class="hero_navbar">
+    <a class="pill hide-m" href="#services">Services</a>
+    <a class="pill hide-m" href="#visit">Visit us</a>
+    <button class="pill solid js-book" type="button">Book an appointment</button>
+  </nav>
+  <div class="hero_bottom">
+    <div class="hero_bottom-left">
+      <div class="hero_bottom-sub-wrap">
+        <span class="hero_sub">Mall of Mthatha</span>
+        <span class="hero_sub">Opened 16 Nov 2026</span>
+      </div>
+      <h1 class="hero_title">A new standard for the <em>confident smile</em> — gentle dentistry in Mthatha</h1>
+      <div class="hero_bottom-sub-wrap">
+        <span class="hero_sub">Dental Studio</span>
+        <span class="hero_sub">Confident Smile</span>
+      </div>
+    </div>
+    <div class="hero_scroll">Scroll ↓</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-about">
+  <div class="about_sub">Ikhwezi Dental Studio</div>
+  <h2 class="about_title">From routine check-ups to advanced treatments, we have you covered — <em>comprehensive dental solutions, gentle care,</em> and results you'll love to show off.</h2>
+  <div class="about_img"><img src="assets/care.jpg" alt="Dentist giving gentle care to a patient"></div>
+</section>
+
+<!-- SERVICES / CHARACTERISTICS -->
+<section class="section-feauture-scroll pin-sec" id="services">
+  <div class="sec-label">Services</div>
+  <h2 class="sec-title">Care, <em>covered</em></h2>
+  <div class="feature-wrap">
+    <div class="feature_list">
+      <article class="feature-scroll_list-item active">
+        <div class="list-item_num">01</div><h3 class="list-item_title">General Dentistry</h3><div class="list-item_line"></div>
+        <p>Check-ups, cleaning and fillings — the everyday care that keeps your smile healthy, caught early and treated gently.</p>
+      </article>
+      <article class="feature-scroll_list-item">
+        <div class="list-item_num">02</div><h3 class="list-item_title">Root Canal Treatments</h3><div class="list-item_line"></div>
+        <p>Advanced treatment that relieves pain and saves your natural tooth, done with a gentle hand.</p>
+      </article>
+      <article class="feature-scroll_list-item">
+        <div class="list-item_num">03</div><h3 class="list-item_title">Crowns &amp; Bridges</h3><div class="list-item_line"></div>
+        <p>Strong, natural-looking restorations that bring back your bite — and your confidence to smile.</p>
+      </article>
+      <article class="feature-scroll_list-item">
+        <div class="list-item_num">04</div><h3 class="list-item_title">Braces &amp; Dentures</h3><div class="list-item_line"></div>
+        <p>Straighter teeth and comfortable, well-fitted dentures — plus preventive care to keep it all in place.</p>
+      </article>
+    </div>
+    <div class="feature_media">
+      <div class="feature-scroll_image-slide"><img src="assets/check.jpg" alt="A routine dental check-up"></div>
+      <div class="feature-scroll_image-slide"><img src="assets/tools.jpg" alt="Modern dental instruments"></div>
+      <div class="feature-scroll_image-slide"><img src="assets/chair.jpg" alt="A modern dental treatment room"></div>
+      <div class="feature-scroll_image-slide"><img src="assets/smile.jpg" alt="A confident, healthy smile"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MASK SCROLL / THE STUDIO -->
+<section class="section-mask-scroll pin-sec">
+  <div class="sec-label">The Studio</div>
+  <h2 class="sec-title">Made for <em>comfort</em></h2>
+  <div class="mask-wrap">
+    <div class="mask-visual"><img src="assets/chair.jpg" alt="Operation room at Ikhwezi Dental Studio"></div>
+    <div class="mask-steps">
+      <div class="mask-step active"><h3>A Modern Studio</h3><p>Two operation rooms and an X-ray room inside the Mall of Mthatha — clean, calm and built new in 2026.</p></div>
+      <div class="mask-step"><h3>Gentle, Deliberate Care</h3><p>Every treatment is explained first and done at your pace. Need a check up? We have you covered.</p></div>
+      <div class="mask-step"><h3>All Medical Aids Welcome</h3><p>We accept all medical aids. Message us on WhatsApp and we'll confirm your cover before you come in.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BIGG SMILES -->
+<section class="section-big-print">
+  <div class="big-print_sticky">
+    <div>
+      <h2 class="big-print_title">_ Bigg<br><em>smiles</em> _</h2>
+      <p>Whitening and smile care with more room for detail — results you'll love to show off, in photos and in person.</p>
+    </div>
+    <div class="big-print_img-wrap"><img class="big-print_img" src="assets/smile.jpg" alt="A big, confident smile"></div>
+  </div>
+</section>
+
+<!-- CHOOSE -->
+<section class="section-choose pin-sec">
+  <div class="choose_pin">
+    <div class="sec-label">Choose _</div>
+    <h2 class="sec-title">Choose your <em>treatment</em></h2>
+    <div class="choose_stage">
+      <div class="choose_circle"><div class="choose_dot"></div></div>
+      <div>
+        <div class="choose_num">01 / 04</div>
+        <div class="choose_name-wrap"><div class="choose_name">Cleaning</div></div>
+        <p class="choose_desc">A professional clean and polish that leaves your teeth fresh, smooth and bright.</p>
+        <div class="choose_card">
+          <h3>Ready when you are</h3>
+          <p>Book on WhatsApp — tell us the treatment, we'll confirm your time. Pay only for your treatment at the studio.</p>
+          <a href="https://wa.me/27732596880" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESETS -->
+<section class="section-presets pin-sec">
+  <div class="sec-label">Why Ikhwezi</div>
+  <h2 class="sec-title">Care that shapes <em>your smile</em></h2>
+  <div class="presets-grid">
+    <div class="preset"><span>01</span><p>More room for detail — every tooth, every concern, properly looked at.</p></div>
+    <div class="preset"><span>02</span><p>Gentle hands and honest advice that stay with you after you leave.</p></div>
+    <div class="preset"><span>03</span><p>A brand-new studio in the mall — easy to reach, easy to park, easy to visit.</p></div>
+    <div class="preset"><span>04</span><p>A real smile you can show off — at work, in photos, everywhere.</p></div>
+  </div>
+</section>
+
+<!-- CONTROL / BOOKING -->
+<section class="section-control pin-sec">
+  <div class="control_pin">
+    <div>
+      <div class="sec-label">Booking</div>
+      <h2 class="sec-title">Book from <em>your phone</em></h2>
+      <p style="color:rgba(1,13,24,.72);line-height:150%;max-width:30rem">Ikhwezi runs on WhatsApp — your phone is the reception desk. Four simple steps:</p>
+      <div class="control_steps">
+        <div class="control_step active"><div class="n">01</div><h3>Message us</h3><p>Tap book and say hello on WhatsApp — +27 73 259 6880.</p></div>
+        <div class="control_step"><div class="n">02</div><h3>Tell us what you need</h3><p>A check-up, a filling, braces, pain — whatever it is, describe it in your own words.</p></div>
+        <div class="control_step"><div class="n">03</div><h3>Confirm your time</h3><p>We reply with available times and confirm your medical aid cover.</p></div>
+        <div class="control_step"><div class="n">04</div><h3>Visit the studio</h3><p>Come to the Mall of Mthatha, sit back, and leave smiling.</p></div>
+      </div>
+    </div>
+    <div class="phone"><div class="phone_screen">
+      <div class="control_phone-screen"><div class="wa-head">Ikhwezi Dental Studio</div><div class="bubble me">Hi! I'd like to book an appointment please</div><div class="bubble them">Hello! Welcome to Ikhwezi — how can we help?</div></div>
+      <div class="control_phone-screen"><div class="wa-head">Ikhwezi Dental Studio</div><div class="bubble me">I need a check-up and a cleaning</div><div class="bubble them">Of course — we have you covered.</div></div>
+      <div class="control_phone-screen"><div class="wa-head">Ikhwezi Dental Studio</div><div class="bubble them">We have Saturday 09:00 open. Shall I book it?</div><div class="bubble me">Yes please!</div></div>
+      <div class="control_phone-screen"><div class="wa-head">Ikhwezi Dental Studio</div><div class="bubble them">You're booked. See you at Mall of Mthatha — Confident Smile!</div></div>
+    </div></div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="visit">
+  <h2 class="footer_title">Make Smiles<br><em>Confident</em></h2>
+  <div style="margin-top:2.4rem"><button class="button js-book" type="button">Book an appointment</button></div>
+  <div class="footer_cols">
+    <div><h4>Visit</h4><p>Mall of Mthatha<br>33 Errol Spring Ave, Vulindlela Heights<br>Mthatha 5099, South Africa</p></div>
+    <div><h4>Hours</h4><p>Mon – Fri · 08:00 – 17:00<br>Sat · 08:00 – 13:00<br>Sun · Closed</p></div>
+    <div><h4>Contact</h4>
+      <a href="https://wa.me/27732596880" target="_blank" rel="noopener">WhatsApp · +27 73 259 6880</a>
+      <a href="mailto:ikhwezidentalstudio@gmail.com">ikhwezidentalstudio@gmail.com</a>
+      <a href="https://www.instagram.com/ikhwezidentalstudio" target="_blank" rel="noopener">Instagram · @ikhwezidentalstudio</a>
+    </div>
+  </div>
+  <div class="footer_bar"><span>© 2026 Ikhwezi Dental Studio</span><span>Confident Smile</span><span>Mthatha, Eastern Cape</span></div>
+</footer>
+
+<!-- BOOKING POPUP -->
+<div class="popup-order" role="dialog" aria-modal="true">
+  <form class="order-form" id="bookForm">
+    <button class="order_close-btn" type="button" aria-label="Close">✕</button>
+    <div class="form-content">
+      <h3>Book an appointment</h3>
+      <p>Fill this in and we'll open WhatsApp with your booking ready to send. No prices here — the studio confirms everything with you directly.</p>
+      <div class="form_field"><label for="fName">Your name *</label><input class="input" id="fName" required placeholder="Full name"></div>
+      <div class="form_field"><label for="fPhone">Your phone *</label><input class="input" id="fPhone" required placeholder="Phone number"></div>
+      <div class="form_field"><label for="fTreat">Treatment</label>
+        <select class="input" id="fTreat">
+          <option>Check-up</option><option>Cleaning</option><option>Fillings</option><option>Root Canal</option>
+          <option>Crowns &amp; Bridges</option><option>Braces</option><option>Dentures</option><option>Whitening</option><option>Something else</option>
+        </select></div>
+      <div class="form_field"><label for="fWhen">Preferred day / time</label><input class="input" id="fWhen" placeholder="e.g. Saturday morning"></div>
+      <button class="button" style="background:var(--text-dark);color:#fff;width:100%" type="submit">Send via WhatsApp</button>
+    </div>
+    <div class="form_success"><h3>Opening WhatsApp…</h3><p>If it didn't open, message us on +27 73 259 6880.</p></div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+/* --- Preloader: letter flip loop, min 2s, then hero reveal (reference engine) --- */
+(function(){
+  var pre=document.querySelector('.preloader'), logo=document.querySelector('.preloader_logo');
+  var start=performance.now(), done=false;
+  var tracks=[];
+  try{
+    SplitText.create(logo,{type:'chars',mask:'chars',onSplit:function(self){
+      self.chars.forEach(function(ch){
+        var mask=ch.parentNode; mask.classList.add('flip-mask');
+        var track=document.createElement('div'); track.className='flip-track';
+        var a=document.createElement('div'); a.appendChild(ch);
+        var b=document.createElement('div'); b.appendChild(ch.cloneNode(true));
+        track.appendChild(a); track.appendChild(b); mask.appendChild(track); tracks.push(track);
+      });
+    }});
+  }catch(e){ logo.textContent='IKHWEZI'; }
+  gsap.to(logo,{opacity:1,duration:.9,ease:'power2.out'});
+  tracks.forEach(function(t,i){
+    var h=t.children[0].offsetHeight||100;
+    gsap.fromTo(t,{y:h},{y:0,duration:1.2,ease:'power2.inOut',delay:i*.12});
+    gsap.to(t,{y:-h,duration:1.2,ease:'power2.inOut',repeat:-1,repeatDelay:.5,delay:1.4+i*.24});
+  });
+  function finish(){
+    if(done) return; done=true;
+    gsap.to(pre,{yPercent:-100,duration:.9,ease:'power3.inOut',onComplete:function(){pre.style.display='none'; heroIn();}});
+  }
+  window.addEventListener('load',function(){ var w=Math.max(0,2000-(performance.now()-start)); setTimeout(finish,w); });
+  setTimeout(finish,8000);
+  function heroIn(){
+    gsap.fromTo('.hero_logo',{y:60,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out'});
+    gsap.fromTo('.hero_title',{y:50,opacity:0},{y:0,opacity:1,duration:1,delay:.15,ease:'power3.out'});
+    gsap.fromTo('.hero_bottom-sub-wrap',{y:24,opacity:0},{y:0,opacity:1,duration:.8,delay:.3,stagger:.12,ease:'power3.out'});
+    gsap.fromTo('.hero_navbar',{y:-20,opacity:0},{y:0,opacity:1,duration:.8,delay:.3,ease:'power3.out'});
+  }
+})();
+
+/* --- About: line-by-line rise --- */
+try{
+  SplitText.create('.about_title',{type:'lines',mask:'lines',onSplit:function(self){
+    gsap.fromTo(self.lines,{yPercent:110},{yPercent:0,duration:1,ease:'power3.out',stagger:.12,
+      scrollTrigger:{trigger:'.section-about',start:'top 65%'}});
+  }});
+}catch(e){}
+
+/* --- Hero fades as About covers it (sticky stacking) --- */
+gsap.to('.section-hero',{opacity:0,ease:'none',scrollTrigger:{trigger:'.section-about',start:'top bottom',end:'top top',scrub:true}});
+
+/* --- Feature scroll: pinned, list activates, images crossfade --- */
+(function(){
+  var items=gsap.utils.toArray('.feature-scroll_list-item'), slides=gsap.utils.toArray('.feature-scroll_image-slide');
+  var tl=gsap.timeline({scrollTrigger:{trigger:'.section-feauture-scroll',start:'top top',end:'+='+(items.length*70)+'%',pin:true,scrub:.4}});
+  items.forEach(function(it,i){
+    if(i===0){ tl.to(it.querySelector('.list-item_line'),{scaleX:1,duration:1}); return; }
+    tl.to(slides[i-1],{opacity:0,duration:.4},'+=.15')
+      .to(slides[i],{opacity:1,duration:.4},'<')
+      .call(function(){ items.forEach(function(x,j){x.classList.toggle('active',j===i);}); },null,'<')
+      .to(it.querySelector('.list-item_line'),{scaleX:1,duration:1});
+  });
+})();
+
+/* --- Mask scroll: pinned steps --- */
+(function(){
+  var steps=gsap.utils.toArray('.mask-step');
+  gsap.timeline({scrollTrigger:{trigger:'.section-mask-scroll',start:'top top',end:'+='+(steps.length*60)+'%',pin:true,scrub:.4}})
+    .to({},{duration:1}).call(function(){},null,0)
+    .to({},{duration:3,onUpdate:function(){}});
+  ScrollTrigger.create({trigger:'.section-mask-scroll',start:'top top',end:'+='+(steps.length*60)+'%',
+    onUpdate:function(self){ var i=Math.min(steps.length-1,Math.floor(self.progress*steps.length));
+      steps.forEach(function(s,j){s.classList.toggle('active',j===i);}); }});
+})();
+
+/* --- Bigg smiles: image scale over 400vh --- */
+gsap.fromTo('.big-print_img',{scale:1.25},{scale:1,ease:'none',
+  scrollTrigger:{trigger:'.section-big-print',start:'top bottom',end:'bottom bottom',scrub:true}});
+try{
+  SplitText.create('.big-print_title',{type:'lines',mask:'lines',onSplit:function(self){
+    gsap.fromTo(self.lines,{yPercent:110},{yPercent:0,duration:1,stagger:.12,ease:'power3.out',
+      scrollTrigger:{trigger:'.section-big-print',start:'top 55%'}});
+  }});
+}catch(e){}
+
+/* --- Choose: pinned, circle rotates, name/number change, shrink to card --- */
+(function(){
+  var data=[
+    {n:'Cleaning',d:'A professional clean and polish that leaves your teeth fresh, smooth and bright.'},
+    {n:'Fillings',d:'Tooth-coloured fillings that repair decay and blend in with your natural smile.'},
+    {n:'Whitening',d:'A brighter, whiter smile — safely done at the studio, results you can see.'},
+    {n:'Dentures',d:'Comfortable, natural-looking dentures fitted to you, so you can eat and smile with ease.'}
+  ];
+  var nameEl=document.querySelector('.choose_name'), numEl=document.querySelector('.choose_num'),
+      descEl=document.querySelector('.choose_desc'), card=document.querySelector('.choose_card'), cur=-1;
+  function set(i){ if(i===cur) return; cur=i;
+    gsap.fromTo([nameEl,descEl],{y:26,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out'});
+    nameEl.textContent=data[i].n; descEl.textContent=data[i].d;
+    numEl.textContent='0'+(i+1)+' / 04';
+    card.style.display = i===data.length-1 ? 'block':'none';
+    if(i===data.length-1) gsap.fromTo(card,{y:30,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out'});
+  }
+  set(0);
+  ScrollTrigger.create({trigger:'.section-choose',start:'top top',end:'+=220%',pin:true,scrub:.4,
+    onUpdate:function(self){
+      gsap.set('.choose_circle',{rotation:self.progress*270});
+      gsap.set('.choose_dot',{rotation:self.progress*270,transformOrigin:'0 0',x:Math.cos(self.progress*4.7)*0});
+      var ring=document.querySelector('.choose_circle');
+      var r=ring.offsetWidth/2, a=self.progress*Math.PI*2 - Math.PI/2;
+      var dot=document.querySelector('.choose_dot');
+      dot.style.left=(r+Math.cos(a)*r)+'px'; dot.style.top=(r+Math.sin(a)*r)+'px';
+      set(Math.min(3,Math.floor(self.progress*4)));
+      var s = self.progress>.92 ? .86 : 1;
+      gsap.set('.choose_circle',{scale:s});
+    }});
+})();
+
+/* --- Presets reveal --- */
+gsap.fromTo('.preset',{y:44,opacity:0},{y:0,opacity:1,duration:.8,stagger:.12,ease:'power3.out',
+  scrollTrigger:{trigger:'.section-presets',start:'top 70%'}});
+
+/* --- Control: pinned phone steps --- */
+(function(){
+  var steps=gsap.utils.toArray('.control_step'), screens=gsap.utils.toArray('.control_phone-screen');
+  ScrollTrigger.create({trigger:'.section-control',start:'top top',end:'+=200%',pin:true,scrub:.4,
+    onUpdate:function(self){ var i=Math.min(3,Math.floor(self.progress*4));
+      steps.forEach(function(s,j){s.classList.toggle('active',j===i);});
+      screens.forEach(function(s,j){ gsap.to(s,{opacity:j===i?1:0,duration:.3,overwrite:'auto'}); });
+    }});
+})();
+
+/* --- Footer reveal --- */
+gsap.fromTo('.footer_title',{y:70,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',
+  scrollTrigger:{trigger:'.footer',start:'top 65%'}});
+gsap.fromTo('.footer_cols, .footer_bar',{y:36,opacity:0},{y:0,opacity:1,duration:.9,stagger:.15,ease:'power3.out',
+  scrollTrigger:{trigger:'.footer',start:'top 45%'}});
+
+/* --- Button press effect (reference: scale .9) --- */
+document.querySelectorAll('.button,.pill').forEach(function(b){
+  b.addEventListener('pointerdown',function(){gsap.to(b,{scale:.9,duration:.12});});
+  b.addEventListener('pointerup',function(){gsap.to(b,{scale:1,duration:.2});});
+  b.addEventListener('pointerleave',function(){gsap.to(b,{scale:1,duration:.2});});
+});
+
+/* --- Booking popup --- */
+(function(){
+  var pop=document.querySelector('.popup-order'), form=document.getElementById('bookForm');
+  document.querySelectorAll('.js-book').forEach(function(b){ b.addEventListener('click',function(){pop.classList.add('open');}); });
+  pop.querySelector('.order_close-btn').addEventListener('click',function(){pop.classList.remove('open');});
+  pop.addEventListener('click',function(e){ if(e.target===pop) pop.classList.remove('open'); });
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); var ok=true;
+    form.querySelectorAll('[required]').forEach(function(inp){
+      var w=inp.closest('.form_field'); var v=inp.value.trim()!=='';
+      w.classList.toggle('is-error',!v); if(!v) ok=false;
+    });
+    if(!ok) return;
+    var msg='Hello Ikhwezi Dental Studio, I would like to book an appointment.\nName: '+fName.value+'\nPhone: '+fPhone.value+'\nTreatment: '+fTreat.value+(fWhen.value?'\nPreferred: '+fWhen.value:'');
+    form.querySelector('.form-content').style.display='none';
+    form.querySelector('.form_success').style.display='block';
+    window.open('https://wa.me/27732596880?text='+encodeURIComponent(msg),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
